@@ -63,12 +63,7 @@ class Vektor:
 
         # multiplying elementwise
         elif isinstance(other, Vektor):
-            result = []
-            for index, element in enumerate(self.elements):
-                result.append(Fraction(
-                    element * other.elements[index]
-                ).limit_denominator(self.denominator))
-            return Vektor(result)
+            return self.scalaric_multiply(other)
 
     def __truediv__(self, other: Vektor | float | int) -> Vektor:
         if isinstance(other, float) or isinstance(other, int):
